@@ -344,5 +344,23 @@ def stats(
         typer.echo(f"warning  : {len(empty)} meetings have no speeches")
 
 
+@app.command()
+def assist(
+    prefecture: Annotated[str, typer.Argument(help="自治体名（例 山梨県）")],
+    once: Annotated[bool, typer.Option(help="一度だけ確認して終了")] = False,
+    interval: Annotated[float, typer.Option(min=0.1, help="確認間隔（秒）")] = 3.0,
+    root: Annotated[Path, typer.Option(help="補助ツール専用の保存先")] = Path("manual/assist"),
+) -> None:
+    """手動保存したDB-Searchの本文テキストを監視し、JSONLとCSVに変換します。"""
+    from prefectural_transcripts.assist import run
+
+    if not prefecture.isalpha() or not prefecture.endswith(("都", "道", "府", "県")):
+        raise typer.BadParameter("山梨県のように都道府県名を指定してください")
+    try:
+        run(root, prefecture, once, interval)
+    except KeyboardInterrupt:
+        typer.echo("監視を終了しました")
+
+
 if __name__ == "__main__":
     app()

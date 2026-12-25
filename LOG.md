@@ -2,6 +2,14 @@
 
 Newest first. One entry per branch of work.
 
+## 2026-12-25 — Manual download assistant (`feat/manual-download-assist-pr`)
+
+Added `pt assist` to process manually saved DB-Search text files without
+contacting assembly sites. Each prefecture has a separate inbox and archive.
+JSONL and CSV are rebuilt from the archive on restart, leaving data/ untouched.
+Verified with 291 passing tests, Ruff, mypy and a live watch test in a temporary
+directory. Compatibility outside the 山梨 download format remains unverified.
+
 ## 2026-11-09 — 鳥取 本会議: the second delivery, 令和7年9月〜令和8年6月 (`feat/tottori-second-delivery`)
 
 「追加送付.zip」 (files dated 10/27, received 11/9) answers items 1 and 2 of
